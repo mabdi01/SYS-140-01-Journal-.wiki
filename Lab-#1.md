@@ -1,4 +1,5 @@
 A brief (one sentence) summary describing what you did in the lab. 
+
 In this lab, we worked on basic data conversions, which included ASCII, binary, decimal, EBCDIC, and hexadecimal.  
 
 • Any commands or instructions that you found useful and will need to use again in the future.
