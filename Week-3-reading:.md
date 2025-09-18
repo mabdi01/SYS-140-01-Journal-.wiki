@@ -6,8 +6,6 @@
 
 
 
-
-
 Guiding Questions (answer 2 of the following in your journal entry):
 
 Based on the number of applications you typically run and the amount of physical RAM on your system, do you think your personal computer should use a larger or smaller page file?
