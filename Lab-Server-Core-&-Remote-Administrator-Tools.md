@@ -36,11 +36,25 @@ those firewall rules don't exist until the role is installed.
 
 
 • Individual labs may also contain specific items to include or questions to answer within your tech journal.
-
 Research and Create a Group Policy to Map the S:\ drive to the \\FS01\Sales share for all users in the the Sales-Users group, and then document this process in your tech-journal.  
 
-
-The end goal 
-
+in Creating the Group Policy to Map the S: Drive:
+The goal here was to make the Sales share on FS01 automatically appear as the S: drive for
+anyone in the Sales-Users group when they log in, so they don't have to manually connect to
+it every time.
+I opened Group Policy Management on AD02 through Server Manager. I right-clicked the
+SYS-255 OU and created a new GPO called 'Map Sales Drive'. Then I edited it and navigated
+to User Configuration, then Preferences, then Windows Settings, then Drive Maps. I created a
+new mapped drive set to create the S: drive pointing to \\fs01-mohamed\sales with Reconnect
+turned on.
+The important part was Item-Level Targeting. Without it, the drive would map for every single
+user the policy applies to, not just Sales-Users. Under the Common tab I turned on Item-Level
+Targeting, clicked Targeting, added a new Security Group condition, and selected
+Sales-Users. This means the drive map only applies if the logged-in user is a member of that
+group.
+To test it I logged into the WKS machine as Alice and ran gpupdate /force to pull the policy
+immediately. Then I ran gpresult /r and could see 'Map Sales Drive' listed under Applied
+Group Policy Objects. The S: drive showed up in File Explorer. When I logged in as Bob, who
+is not in Sales-Users, the S: drive did not appear at all — exactly as intended
 
 
